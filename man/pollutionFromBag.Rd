@@ -18,7 +18,11 @@ data.frame where each row represents a building with the following
 columns containing:
 \itemize{
 \item The postcode of a building.
-\item Concentration estimates for air pollutant levels, in µg/m\if{html}{\out{<sup>}}3\if{html}{\out{</sup>}}
+\item Mean, minimum & maximum concentration estimates
+\itemize{
+\item PM\if{html}{\out{<sub>}}2.5\if{html}{\out{</sub>}}, NO\if{html}{\out{<sub>}}2\if{html}{\out{</sub>}} and O\if{html}{\out{<sub>}}3\if{html}{\out{</sub>}}, in µg/m\if{html}{\out{<sup>}}3\if{html}{\out{</sup>}}.
+\item BC in 10\if{html}{\out{<sup>}}-2\if{html}{\out{</sup>}}M\if{html}{\out{<sup>}}-2\if{html}{\out{</sup>}}
+}
 \item Spacial points representing the geographic location of a building.
 }
 }
