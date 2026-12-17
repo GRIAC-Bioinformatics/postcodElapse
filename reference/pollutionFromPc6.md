@@ -35,10 +35,13 @@ columns:
 
 - The postal address
 
-- Number of buildings in thta postcode **n**.
+- Number of buildings in the postcode **n**.
 
-- Mean, minimum & maximum concentration for all air pollutants, in
-  µg/m3.
+- Mean, minimum & maximum concentration estimates
+
+  - PM_(2.5), NO₂ and O₃, in µg/m³.
+
+  - BC in 10⁻²M⁻²
 
 ## Examples
 

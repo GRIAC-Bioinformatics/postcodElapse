@@ -70,8 +70,9 @@ Columns include:
 
 - The postcode
 - Number of buildings in that postcode `n`.
-- Mean, minimum & maximum concentration for all air pollutants, in
-  µg/m³.
+- Mean, minimum & maximum concentration summary’s
+  - PM_(2.5), NO₂ and O₃, in µg/m³.
+  - BC in 10⁻²M⁻²
 
 PostcodElapse includes the “oneHunderdAddresses” demo-dataset it
 conatins an 100 Duch postal addresses, randomly sampled from both

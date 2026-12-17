@@ -35,7 +35,11 @@ columns containing:
 
 - The postcode of a building.
 
-- Concentration estimates for air pollutant levels, in µg/m³
+- Mean, minimum & maximum concentration estimates
+
+  - PM_(2.5), NO₂ and O₃, in µg/m³.
+
+  - BC in 10⁻²M⁻²
 
 - Spacial points representing the geographic location of a building.
 

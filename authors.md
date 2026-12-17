@@ -11,12 +11,12 @@ Source:
 
 Veldthuis B (2026). *postcodElapse: Estimate air pollution
 concentrations for Dutch postcodes using ELAPSE.*. R package version
-0.1.7, <https://github.com/GRIAC-Bioinformatics/postcodElapse>.
+0.1.8, <https://github.com/GRIAC-Bioinformatics/postcodElapse>.
 
     @Manual{,
       title = {postcodElapse: Estimate air pollution concentrations for Dutch postcodes using ELAPSE.},
       author = {Berend Veldthuis},
       year = {2026},
-      note = {R package version 0.1.7},
+      note = {R package version 0.1.8},
       url = {https://github.com/GRIAC-Bioinformatics/postcodElapse},
     }

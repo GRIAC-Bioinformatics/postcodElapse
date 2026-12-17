@@ -16,7 +16,6 @@ plotted as indicated below:
 
 library(tidyverse)
 library(tidyterra)
-library(ggpubr)
 library(postcodElapse)
 
 elapse <- loadElapse()
@@ -36,6 +35,52 @@ operator. Tidyterra’s
 maps values extracted from spatrasters to the fill aestetic, to scale
 the fill colour use
 [`scale_fill_grass_c()`](https://dieghernan.github.io/tidyterra/reference/scale_grass.html).
+
+#### Manipulating layer facet
+
+The default layernames of ELAPSE can be informative but aren’t very
+pleasing to the eye and require some knowledge about ELAPSE. The best
+way to resolve this is to change how ggplot arranges and labels the
+facets, which is done trough factors and labelers. With the *levels*
+argument of the factor we can re-arrange the layers.
+
+``` r
+
+ggplot() +
+  geom_spatraster(data = elapse) +
+  facet_wrap(~ factor(lyr, levels = c("PM25FULLt", "BCFULL", "NO2FULL",
+                                      "O3FULLa", "O3FULLw", "O3FULLc")))
+#> <SpatRaster> resampled to 500490 cells.
+```
+
+![](SpacialPlotting_files/figure-html/arranging%20facets-1.png)
+
+By adding a labeler to the facet with the `default = label_parsed`
+argument we can used expressions in the labels. Turning text wrapped in
+square brackets (`[`) into subscripts and carats (`^`) superscripts,
+tildes `~` are treated as spaces.
+
+``` r
+
+
+ggplot() +
+  geom_spatraster(data = elapse) +
+  facet_wrap(~ factor(lyr,
+                      levels = c("PM25FULLt", "BCFULL", "NO2FULL",
+                                 "O3FULLa", "O3FULLw", "O3FULLc")
+                      ),
+             labeller = as_labeller(c(PM25FULLt = "PM[2.5]",
+                                      BCFULL = "BC",
+                                      NO2FULL = "NO[2]",
+                                      O3FULLa = "Average~O[3]",
+                                      O3FULLw = "Warm~O[3]",
+                                      O3FULLc = "Cold~O[3]"),
+                                    default = label_parsed)
+             )
+#> <SpatRaster> resampled to 500490 cells.
+```
+
+![](SpacialPlotting_files/figure-html/labeling%20facets-1.png)
 
 ## Plotting postal coded geo-locations
 

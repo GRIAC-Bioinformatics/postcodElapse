@@ -47,8 +47,11 @@ the following columns:
 
 - Number of buildings in the postal address **n**.
 
-- Mean, minimum & maximum concentration for all air pollutants, in
-  µg/m3.
+- Mean, minimum & maximum concentration summary's
+
+  - PM_(2.5), NO₂ and O₃, in µg/m³.
+
+  - BC in 10⁻²M⁻²
 
 ## Examples
 

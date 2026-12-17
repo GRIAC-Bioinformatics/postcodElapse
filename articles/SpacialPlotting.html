@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">postcodElapse</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.8</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -79,7 +79,6 @@ loaded and plotted as indicated below:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyverse.tidyverse.org" class="external-link">tidyverse</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dieghernan.github.io/tidyterra/" class="external-link">tidyterra</a></span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rpkgs.datanovia.com/ggpubr/" class="external-link">ggpubr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/GRIAC-Bioinformatics/postcodElapse" class="external-link">postcodElapse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">elapse</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/loadElapse.html">loadElapse</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -95,6 +94,45 @@ with the <code>$</code> operator. Tidyterra’s
 <code><a href="https://dieghernan.github.io/tidyterra/reference/geom_spatraster.html" class="external-link">geom_spatraster()</a></code> maps values extracted from spatrasters to
 the fill aestetic, to scale the fill colour use
 <code><a href="https://dieghernan.github.io/tidyterra/reference/scale_grass.html" class="external-link">scale_fill_grass_c()</a></code>.</p>
+<div class="section level4">
+<h4 id="manipulating-layer-facet">Manipulating layer facet<a class="anchor" aria-label="anchor" href="#manipulating-layer-facet"></a>
+</h4>
+<p>The default layernames of ELAPSE can be informative but aren’t very
+pleasing to the eye and require some knowledge about ELAPSE. The best
+way to resolve this is to change how ggplot arranges and labels the
+facets, which is done trough factors and labelers. With the
+<em>levels</em> argument of the factor we can re-arrange the layers.</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://dieghernan.github.io/tidyterra/reference/geom_spatraster.html" class="external-link">geom_spatraster</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">elapse</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">lyr</span>, levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PM25FULLt"</span>, <span class="st">"BCFULL"</span>, <span class="st">"NO2FULL"</span>,</span>
+<span>                                      <span class="st">"O3FULLa"</span>, <span class="st">"O3FULLw"</span>, <span class="st">"O3FULLc"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">&lt;SpatRaster&gt;</span> resampled to <span style="color: #0000BB;">500490</span> cells.</span></span></code></pre></div>
+<p><img src="SpacialPlotting_files/figure-html/arranging%20facets-1.png" class="r-plt" alt="" width="700"></p>
+<p>By adding a labeler to the facet with the
+<code>default = label_parsed</code> argument we can used expressions in
+the labels. Turning text wrapped in square brackets (<code>[</code>)
+into subscripts and carats (<code>^</code>) superscripts, tildes
+<code>~</code> are treated as spaces.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
+<span><span class="fu"><a href="https://ggplot2.tidyverse.org/reference/ggplot.html" class="external-link">ggplot</a></span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://dieghernan.github.io/tidyterra/reference/geom_spatraster.html" class="external-link">geom_spatraster</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">elapse</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/facet_wrap.html" class="external-link">facet_wrap</a></span><span class="op">(</span><span class="op">~</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">lyr</span>,</span>
+<span>                      levels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"PM25FULLt"</span>, <span class="st">"BCFULL"</span>, <span class="st">"NO2FULL"</span>,</span>
+<span>                                 <span class="st">"O3FULLa"</span>, <span class="st">"O3FULLw"</span>, <span class="st">"O3FULLc"</span><span class="op">)</span></span>
+<span>                      <span class="op">)</span>,</span>
+<span>             labeller <span class="op">=</span> <span class="fu"><a href="https://ggplot2.tidyverse.org/reference/as_labeller.html" class="external-link">as_labeller</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>PM25FULLt <span class="op">=</span> <span class="st">"PM[2.5]"</span>,</span>
+<span>                                      BCFULL <span class="op">=</span> <span class="st">"BC"</span>,</span>
+<span>                                      NO2FULL <span class="op">=</span> <span class="st">"NO[2]"</span>,</span>
+<span>                                      O3FULLa <span class="op">=</span> <span class="st">"Average~O[3]"</span>,</span>
+<span>                                      O3FULLw <span class="op">=</span> <span class="st">"Warm~O[3]"</span>,</span>
+<span>                                      O3FULLc <span class="op">=</span> <span class="st">"Cold~O[3]"</span><span class="op">)</span>,</span>
+<span>                                    default <span class="op">=</span> <span class="va">label_parsed</span><span class="op">)</span></span>
+<span>             <span class="op">)</span></span>
+<span><span class="co">#&gt; <span style="color: #0000BB;">&lt;SpatRaster&gt;</span> resampled to <span style="color: #0000BB;">500490</span> cells.</span></span></code></pre></div>
+<p><img src="SpacialPlotting_files/figure-html/labeling%20facets-1.png" class="r-plt" alt="" width="700"></p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="plotting-postal-coded-geo-locations">Plotting postal coded geo-locations<a class="anchor" aria-label="anchor" href="#plotting-postal-coded-geo-locations"></a>
@@ -105,7 +143,7 @@ the fill aestetic, to scale the fill colour use
 These function output spacial data in the <code>geom</code> column.
 Plotting this data can be done with <code><a href="https://ggplot2.tidyverse.org/reference/ggsf.html" class="external-link">geom_sf()</a></code>, see the
 block below.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"oneHunderdAddresses"</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">pc6</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/pollutionFromPc6.html">pollutionFromPc6</a></span><span class="op">(</span><span class="va">oneHunderdAddresses</span>, <span class="st">"../../../data/GeoPackages/cbs_pc6_2024.gpkg"</span><span class="op">)</span></span>
