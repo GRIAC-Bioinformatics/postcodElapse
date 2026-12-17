@@ -13,6 +13,7 @@ knitr::opts_chunk$set(
 # Put these here so we don't the output
 library(tidyverse)
 library(tidyterra)
+library(postcodElapse)
 ```
 
 This article describes the method to plot the spacial data underlying postcodElapse. To enable spatial plotting in R, installation of of the R packages [tidyverse](https://tidyverse.org/),
@@ -25,7 +26,6 @@ First, a map with the spatial relations of the postal codes is required. In post
 ```{r plotting ELAPSE}
 library(tidyverse)
 library(tidyterra)
-library(ggpubr)
 library(postcodElapse)
 
 elapse <- loadElapse()
@@ -36,6 +36,38 @@ ggplot() +
 ```
 
 When plotting pass spacial data directly into a geom via the *data* argument. Plotting a specific layer of ELAPSE can be done with the `$` operator. Tidyterra's `geom_spatraster()` maps values extracted from spatrasters to the fill aestetic, to scale the fill colour use `scale_fill_grass_c()`.
+
+### Manipulating layer facet
+The default layernames of ELAPSE can be informative but aren't very pleasing to the eye and require some knowledge about ELAPSE. The best way to resolve this is to change how ggplot arranges and labels the facets, which is done trough factors and labelers. With the *levels* argument of the factor we can re-arrange the layers.
+
+```{r arranging facets}
+ggplot() +
+  geom_spatraster(data = elapse) +
+  facet_wrap(~ factor(lyr, levels = c("PM25FULLt", "BCFULL", "NO2FULL",
+                                      "O3FULLa", "O3FULLw", "O3FULLc")))
+```
+
+By adding a labeler to the facet with the `default = label_parsed` argument we can used expressions in the labels. Turning text wrapped in square brackets (`[`) into subscripts and carats (`^`) superscripts, tildes `~` are treated as spaces.
+
+```{r labeling facets}
+
+ggplot() +
+  geom_spatraster(data = elapse) +
+  facet_wrap(~ factor(lyr,
+                      levels = c("PM25FULLt", "BCFULL", "NO2FULL",
+                                 "O3FULLa", "O3FULLw", "O3FULLc")
+                      ),
+             labeller = as_labeller(c(PM25FULLt = "PM[2.5]",
+                                      BCFULL = "BC",
+                                      NO2FULL = "NO[2]",
+                                      O3FULLa = "Average~O[3]",
+                                      O3FULLw = "Warm~O[3]",
+                                      O3FULLc = "Cold~O[3]"),
+                                    default = label_parsed)
+             )
+```
+
+
 
 # Plotting postal coded geo-locations
 To plot the location of postcodes on ELAPSE the geo-location is *required* these

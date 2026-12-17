@@ -24,7 +24,7 @@ Download the latest
 postcodElapse, and install the package using:
 
 ``` r
-install.packages("postcodElapse_0.1.7.tar.gz")
+install.packages("postcodElapse_0.1.8.tar.gz")
 ```
 
 If you are using RStudio, you can also install via the *Packages* panel:
@@ -55,7 +55,7 @@ postcodElapse(c("8917DD", "9712CP"), "~/home/data/bag-light.gpkg")
 #> 2      15.03059
 ```
 
-Above, the air pollution  levels for two postal codes are estimated with the BAG database. All air pollutant levels are provided in µg/m<sub>3</sub>. The `n` column indicates the number of buildings found per postal code. Any missing data is marked with NA. When using PC6, the output has the same structure. 
+Above, the air pollution  levels for two postal codes are estimated with the BAG database. PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub> are provided in µg/m<sub>3</sub>, BC in 10<sup>-2</sup>M<sup>-2</sup>. The `n` column indicates the number of buildings found per postal code. Any missing data is marked with NA. When using PC6, the output has the same structure. 
 
 # Common issues
 ## NULL value passed as symbol address

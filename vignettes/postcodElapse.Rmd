@@ -60,8 +60,9 @@ In this example, the BAG is used. The output structure is identical when using P
 
 - The postcode
 - Number of buildings in that postcode `n`.
-- Mean, minimum & maximum concentration for all air pollutants, in 
-  µg/m<sup>3</sup>.
+- Mean, minimum & maximum concentration summary's
+  - PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in µg/m<sup>3</sup>.
+  - BC in 10<sup>-2</sup>M<sup>-2</sup>
 
 PostcodElapse includes the "oneHunderdAddresses" demo-dataset it conatins an 100 Duch postal addresses, randomly sampled from both GeoPackages. Load it using  `data("oneHunderdAddresses")`.
 

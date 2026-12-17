@@ -23,7 +23,9 @@
 #'
 #'  - The postal address
 #'  - Number of buildings in the postal address **n**.
-#'  - Mean, minimum & maximum concentration for all air pollutants, in µg/m3.
+#'  - Mean, minimum & maximum concentration summary's
+#'    - PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in µg/m<sup>3</sup>.
+#'    - BC in 10<sup>-2</sup>M<sup>-2</sup>
 #'
 #' @examples
 #' \dontrun{
@@ -122,7 +124,9 @@ postcodElapse <- function(postcodes, database_path, database_type = "GUESS",
 #' @return data.frame where each row represents a building with the following
 #' columns containing:
 #' - The postcode of a building.
-#' - Concentration estimates for air pollutant levels, in µg/m<sup>3</sup>
+#'  - Mean, minimum & maximum concentration estimates
+#'    - PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in µg/m<sup>3</sup>.
+#'    - BC in 10<sup>-2</sup>M<sup>-2</sup>
 #' - Spacial points representing the geographic location of a building.
 #'
 #' @examples
@@ -222,8 +226,10 @@ pollutionFromBag <- function(postcodes, bag_path, elapse_path, ...) {
 #' columns:
 #'
 #' - The postal address
-#' - Number of buildings in thta postcode **n**.
-#' - Mean, minimum & maximum concentration for all air pollutants, in µg/m3.
+#' - Number of buildings in the postcode **n**.
+#' - Mean, minimum & maximum concentration estimates
+#'    - PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in µg/m<sup>3</sup>.
+#'    - BC in 10<sup>-2</sup>M<sup>-2</sup>
 #'
 #' @examples
 #' \dontrun{

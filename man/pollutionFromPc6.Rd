@@ -18,8 +18,12 @@ data.frame containing a row for every postcode with the following
 columns:
 \itemize{
 \item The postal address
-\item Number of buildings in thta postcode \strong{n}.
-\item Mean, minimum & maximum concentration for all air pollutants, in µg/m3.
+\item Number of buildings in the postcode \strong{n}.
+\item Mean, minimum & maximum concentration estimates
+\itemize{
+\item PM\if{html}{\out{<sub>}}2.5\if{html}{\out{</sub>}}, NO\if{html}{\out{<sub>}}2\if{html}{\out{</sub>}} and O\if{html}{\out{<sub>}}3\if{html}{\out{</sub>}}, in µg/m\if{html}{\out{<sup>}}3\if{html}{\out{</sup>}}.
+\item BC in 10\if{html}{\out{<sup>}}-2\if{html}{\out{</sup>}}M\if{html}{\out{<sup>}}-2\if{html}{\out{</sup>}}
+}
 }
 }
 \description{
