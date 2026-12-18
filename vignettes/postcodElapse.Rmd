@@ -58,11 +58,17 @@ postcodElapse("9713AV", "bag-light.gpkg")
 
 In this example, the BAG is used. The output structure is identical when using PC6; only the database file path needs adjusting. `postcodElapse()` returns a data frame in which each row corresponds to a postcode. Columns include:
 
-- The postcode
-- Number of buildings in that postcode `n`.
-- Mean, minimum & maximum concentration summary's
-  - PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in µg/m<sup>3</sup>.
-  - BC in 10<sup>-2</sup>M<sup>-2</sup>
+- `postcode` The Dutch postal address.
+- `n` - Number of buildings in that postcode, *NA* if missing.
+- Mean, minimum & maximum concentration summary's for the follwing air pollution channels:
+  - `PM25FULLt` - Particulate matter lighter that 2.5µg
+  - `BCFULL` - Black carbon
+  - `NO2FULL` - Nitrogen dioxide
+  - `O3FULLa` - Average ozone concentration between seasons.
+  - `O3FULLc` - Ozone cold season
+  - `O3FULLw` - Ozone warm season
+  
+The ozone channel is split to account for seasonal effects on O<sub>3</sub> prevalence.
 
 PostcodElapse includes the "oneHunderdAddresses" demo-dataset it conatins an 100 Duch postal addresses, randomly sampled from both GeoPackages. Load it using  `data("oneHunderdAddresses")`.
 
