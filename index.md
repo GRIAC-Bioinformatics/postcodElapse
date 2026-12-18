@@ -79,8 +79,10 @@ postcodElapse(c("8917DD", "9712CP"), "~/home/data/bag-light.gpkg")
 ```
 
 Above, the air pollution levels for two postal codes are estimated with
-the BAG database. PM_(2.5), NO₂ and O₃ are provided in µg/m₃, BC in
-10⁻²M⁻². The `n` column indicates the number of buildings found per
+the BAG database. PM_(2.5), NO₂ and O₃ are provided in µg/m³, BC in
+10⁻²M⁻² a light absorption unit. In addition ozone is split in average
+(a) cold (c) and warm (w) channels to account differing exposure per
+season. The `n` column indicates the number of buildings found per
 postal code. Any missing data is marked with NA. When using PC6, the
 output has the same structure.
 

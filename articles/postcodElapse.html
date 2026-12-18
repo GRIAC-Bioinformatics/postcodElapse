@@ -128,17 +128,32 @@ when using PC6; only the database file path needs adjusting.
 <code><a href="../reference/postcodElapse.html">postcodElapse()</a></code> returns a data frame in which each row
 corresponds to a postcode. Columns include:</p>
 <ul>
-<li>The postcode</li>
-<li>Number of buildings in that postcode <code>n</code>.</li>
-<li>Mean, minimum &amp; maximum concentration summary’s
+<li>
+<code>postcode</code> The Dutch postal address.</li>
+<li>
+<code>n</code> - Number of buildings in that postcode, <em>NA</em>
+if missing.</li>
+<li>Mean, minimum &amp; maximum concentration summary’s for the follwing
+air pollution channels:
 <ul>
-<li>PM<sub>2.5</sub>, NO<sub>2</sub> and O<sub>3</sub>, in
-µg/m<sup>3</sup>.</li>
-<li>BC in 10<sup>-2</sup>M<sup>-2</sup>
-</li>
+<li>
+<code>PM25FULLt</code> - Particulate matter lighter that 2.5µg</li>
+<li>
+<code>BCFULL</code> - Black carbon</li>
+<li>
+<code>NO2FULL</code> - Nitrogen dioxide</li>
+<li>
+<code>O3FULLa</code> - Average ozone concentration between
+seasons.</li>
+<li>
+<code>O3FULLc</code> - Ozone cold season</li>
+<li>
+<code>O3FULLw</code> - Ozone warm season</li>
 </ul>
 </li>
 </ul>
+<p>The ozone channel is split to account for seasonal effects on
+O<sub>3</sub> prevalence.</p>
 <p>PostcodElapse includes the “oneHunderdAddresses” demo-dataset it
 conatins an 100 Duch postal addresses, randomly sampled from both
 GeoPackages. Load it using <code>data("oneHunderdAddresses")</code>.</p>

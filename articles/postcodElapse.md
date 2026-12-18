@@ -68,11 +68,19 @@ using PC6; only the database file path needs adjusting.
 returns a data frame in which each row corresponds to a postcode.
 Columns include:
 
-- The postcode
-- Number of buildings in that postcode `n`.
-- Mean, minimum & maximum concentration summary’s
-  - PM_(2.5), NO₂ and O₃, in µg/m³.
-  - BC in 10⁻²M⁻²
+- `postcode` The Dutch postal address.
+- `n` - Number of buildings in that postcode, *NA* if missing.
+- Mean, minimum & maximum concentration summary’s for the follwing air
+  pollution channels:
+  - `PM25FULLt` - Particulate matter lighter that 2.5µg
+  - `BCFULL` - Black carbon
+  - `NO2FULL` - Nitrogen dioxide
+  - `O3FULLa` - Average ozone concentration between seasons.
+  - `O3FULLc` - Ozone cold season
+  - `O3FULLw` - Ozone warm season
+
+The ozone channel is split to account for seasonal effects on O₃
+prevalence.
 
 PostcodElapse includes the “oneHunderdAddresses” demo-dataset it
 conatins an 100 Duch postal addresses, randomly sampled from both

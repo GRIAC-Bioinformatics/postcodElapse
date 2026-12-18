@@ -130,8 +130,11 @@ user information.
 More expanded guide style documentation can be found on the GitHub
 pages. This is created using *pkgdown*. Creating new articles or
 vignettes can be done with *usethis*, running in the R console
-`usethis::use_article()` or `usethis::use_vignette()`. User information
-can be found in the [pkgdown](https://pkgdown.r-lib.org/) and
+[`usethis::use_article()`](https://usethis.r-lib.org/reference/use_vignette.html)
+or
+[`usethis::use_vignette()`](https://usethis.r-lib.org/reference/use_vignette.html).
+User information can be found in the
+[pkgdown](https://pkgdown.r-lib.org/) and
 [usethis](https://usethis.r-lib.org/) documentation.
 
 Local building and viewing can be done by running
